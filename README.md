@@ -22,3 +22,9 @@
 - `Product.cs`, `Order.cs` — модели
 - `ProductRepository.cs`, `OrderRepository.cs` — запросы к БД
 - Формы: `LoginForm`, `ProductsForm`, `ProductCard`, `ProductEditForm`, `OrdersForm`, `OrderCard`, `OrderEditForm`
+
+## Возможные проблемы при запуске
+Если приложение запускается, но выдает ошибку подключения к базе данных, проверьте имя вашего сервера SQL Server в SQL Server Management Studio (SSMS). 
+В файле `Db.cs` в строке `ConnectionString` по умолчанию указано `Server=.\SQLEXPRESS`. 
+Если ваш сервер называется иначе (например, просто `.` или `localhost`), измените строку подключения на:
+`Server=.;Database=BikeStoreBD;Trusted_Connection=True;TrustServerCertificate=True;`
